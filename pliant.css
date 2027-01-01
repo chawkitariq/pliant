@@ -1,5 +1,5 @@
 /* Pliant: folding-rule yellow, formwork-plywood brown, dense tables. Rules are in README.md.
-   Yellow is the measured quantity and nothing else. Blue is a coming date. Red counts the tens and broken promises. */
+   Yellow is the signature. Brown is the structure. Blue and red are small marks. */
 @import url("https://fonts.googleapis.com/css2?family=Sofia+Sans+Semi+Condensed:wght@400;600;700;800&display=swap");
 :root{
   color-scheme:light dark;
@@ -18,7 +18,7 @@
   --due:light-dark(#1a49a8,#a3c1f6);
   --broken:light-dark(#a51a12,#ffa399);
   --rule:#f4bc16;
-  --rule-off:#a98a3c;
+  --rule-off:#c39f42;
   --on-rule:#2a1a15;
   --tens:#9c150e;
   --cut-due:#1a49a8;
@@ -60,6 +60,49 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 .measure{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:end;margin-top:6px}
 .figure b{display:block;font-size:54px;line-height:1;font-weight:800;letter-spacing:-.025em;white-space:nowrap}
 .figure span{display:block;margin-top:4px}
+
+/* ---- Site parts: for any page, nothing to measure needed ---- */
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:600}
+.nav a{color:inherit;text-decoration:none;padding:6px 0;border-bottom:2px solid #0000}
+.nav a:hover{border-color:var(--rule)}
+.display{font-size:clamp(50px,10vw,148px);line-height:.86;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+.display.small{font-size:clamp(36px,5vw,68px);line-height:.94}
+.lead{font-size:clamp(18px,1.7vw,23px);line-height:1.4;max-width:46ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 40px;align-items:center;padding:34px 0 46px}
+.hero>:first-child{display:grid;gap:22px;justify-items:start}
+.band .btn{background:var(--rule);border-color:var(--rule);color:var(--on-rule)}
+.band .btn.line{background:none;border-color:var(--on-band);color:var(--on-band)}
+.band .btn:hover{background:var(--on-band);border-color:var(--on-band);color:var(--band)}
+/* Hinge: a row of choices as branches joined by rivets */
+.hinge{display:flex;padding-bottom:7px}
+.hinge>*{position:relative;flex:1 1 0;min-width:0;min-height:58px;margin-left:-8px;padding:16px 8px 6px 26px;border-radius:6px;color:var(--on-rule);font-weight:800;font-size:19px;line-height:1.1;text-decoration:none;box-shadow:0 0 0 2px var(--seam,var(--wall));
+  background:repeating-linear-gradient(90deg,#0000 0 39px,var(--on-rule) 0 40px) 0 0/100% 12px no-repeat,repeating-linear-gradient(90deg,#0000 0 7px,var(--on-rule) 0 8px) 0 0/100% 7px no-repeat,var(--rule)}
+.band .hinge{--seam:var(--band)}
+.sheet .hinge{--seam:var(--sheet)}
+.hinge>:first-child{margin-left:0;padding-left:16px}
+.hinge>:nth-child(even){top:7px;z-index:1}
+.hinge>:nth-child(odd):not(:first-child){padding-left:34px}
+.hinge>*+*::before{content:"";position:absolute;left:5px;bottom:12px;width:12px;height:12px;border-radius:50%;background:var(--on-rule);box-shadow:inset 0 0 0 3px var(--rule),0 0 0 1px var(--on-rule)}
+.hinge>:nth-child(odd)::before{left:14px}
+.hinge>[aria-pressed=false],.hinge>:not([aria-current]):is(a){background-color:var(--rule-off)}
+.hinge>[aria-pressed=false]:hover,.hinge>a:hover{background-color:var(--rule)}
+.hinge small{display:block;font-size:14px;font-weight:600}
+/* Panels: sheets hung one lower than the other, joined by rivets */
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0;padding-bottom:16px}
+.panels>*{position:relative;background:var(--sheet);border-radius:6px;padding:20px 22px 24px 34px;box-shadow:0 0 0 2px var(--wall);display:grid;gap:8px;align-content:start}
+.panels>:first-child{padding-left:22px}
+.panels>:nth-child(even){top:16px;z-index:1}
+.panels>*+*::before{content:"";position:absolute;left:10px;top:26px;width:13px;height:13px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 3px var(--sheet),0 0 0 2px var(--ink)}
+.poster{background:var(--band);padding:22px;border-radius:4px;display:grid;place-items:center}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.lines b{font-size:18px}
+.fold{display:block;width:100%;height:auto;overflow:visible}
+.fold .wood{fill:var(--rule);stroke:var(--on-rule);stroke-width:1.5}
+.fold .tick{stroke:var(--on-rule);stroke-width:1.2;fill:none}
+.fold .rivet{fill:var(--on-rule)}
+.fold .pin{fill:var(--rule)}
+.foot{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
 
 /* ---- Rule: hinged branches, built by rule.js ---- */
 .rule{display:grid;grid-template-columns:repeat(var(--branches),minmax(0,1fr))}
@@ -181,10 +224,23 @@ input[type=checkbox],input[type=radio]{width:18px;height:18px;margin:0;flex:none
 }
 @media (max-width:1080px){
   .measure{grid-template-columns:minmax(0,1fr);gap:4px}
+  .hero{padding:22px 0 30px}
   .work,.work.open{grid-template-columns:minmax(0,1fr)}
   .work.open>.side{display:block}
 }
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
+  .wrap{padding:0}
+  main>.wrap,main.wrap{padding:0 14px}
+  .hinge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:9px;padding-right:0}
+  .hinge>*,.hinge>:nth-child(odd):not(:first-child){font-size:17px;padding-left:22px}
+  .hinge>:nth-child(odd)::before{left:11px}
+  .hinge>:nth-child(4n+3){padding-left:28px!important}
+  .hinge>:nth-child(4n+1){margin-left:0;padding-left:12px!important}
+  .hinge>:nth-child(4n+1)::before{display:none}
+  .panels{gap:12px;padding:0}
+  .panels>*,.panels>:first-child{top:0!important;padding:18px}
+  .panels>*+*::before{left:18px;top:-13px}
   /* Folded: two thicknesses of rule */
   .band{padding:12px 14px 14px}
   .rule{grid-template-columns:repeat(calc(var(--branches)/2),minmax(0,1fr));row-gap:8px}

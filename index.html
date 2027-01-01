@@ -6,10 +6,12 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="pliant.css">
 <script src="rule.js" defer></script>
+<script src="fold.js" defer></script>
 <style>
 .page{max-width:1320px;margin:auto;padding:24px 20px 40px;display:grid;gap:34px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
 .gap{display:grid;gap:14px;align-content:start;min-width:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .swatches li{font-size:15px;line-height:1.3}
 .swatches i{display:block;height:54px;border:1px solid var(--edge);margin-bottom:5px}
@@ -17,13 +19,20 @@
 </style>
 </head>
 <body>
-<header class="band">
-  <div class="bar"><a class="name" href="#">Pliant</a><span class="muted">A folding-rule style for dense tools</span>
+<header class="band"><div class="wrap">
+  <div class="bar"><a class="name" href="#">Pliant</a><span class="muted">A style of folded yellow on dark brown</span>
   <div class="seg end" id="theme"><button aria-pressed="true" data-t="">Auto</button><button aria-pressed="false" data-t="light">Light</button><button aria-pressed="false" data-t="dark">Dark</button></div></div>
-  <div class="measure"><div class="figure"><b>1,284</b><span>units, in 14 lots</span><span class="muted" id="range" aria-live="polite">Click a branch to filter</span></div>
-  <div class="rule" data-max="200" data-unit="u" data-values='[{"at":4,"size":80},{"at":11,"size":140},{"at":17,"size":60},{"at":26,"size":120},{"at":33,"size":90},{"at":48,"size":150},{"at":55,"size":44},{"at":71,"size":110},{"at":78,"size":70},{"at":94,"size":130},{"at":109,"size":60,"off":true},{"at":133,"size":100},{"at":152,"size":50},{"at":187,"size":80}]'></div></div>
-</header>
+  <div class="hero"><div><h1 class="display">Fold it into anything</h1><p class="lead">One giant title, one folded figure, and everything else kept calm.</p><div class="row"><button class="btn">Main action</button><button class="btn line">Second one</button></div></div>
+  <svg class="fold" viewBox="0 0 520 330" data-width="38" role="img" aria-label="A folding rule in zigzag" data-points="30,290 120,50 210,290 300,50 390,290 490,50"></svg></div>
+</div></header>
 <main class="page">
+<section class="gap"><h2>Hinge</h2><p class="muted">Choices in a row: days, steps, chapters, tabs.</p><div class="hinge" data-pick><button aria-pressed="true">First<small>chosen</small></button><button aria-pressed="false">Second<small>choice</small></button><button aria-pressed="false">Third<small>choice</small></button><button aria-pressed="false">Fourth<small>choice</small></button></div></section>
+<section class="gap"><h2>Panels</h2><div class="panels"><article><h3>One idea</h3><p class="muted">Each sheet hangs a little lower or higher than its neighbour.</p></article><article><h3>A second</h3><p class="muted">A rivet joins them, like two branches of the rule.</p></article><article><h3>A third</h3><p class="muted">On a phone they stack and stay joined.</p></article></div></section>
+<section class="gap"><h2>Folded figures</h2><p class="muted">Give <b>fold.js</b> a few points, and it draws any subject.</p><div class="figs">
+<div class="poster"><svg class="fold" viewBox="0 0 300 220" aria-label="House" role="img" data-points="70,195 70,105 150,35 230,105 230,195 70,195"></svg></div>
+<div class="poster"><svg class="fold" viewBox="0 0 300 220" aria-label="Star" role="img" data-width="20" data-points="150,20 206,192 60,86 240,86 94,192 150,20"></svg></div>
+<div class="poster"><svg class="fold" viewBox="0 0 300 220" aria-label="Boat" role="img" data-width="22" data-points="150,130 150,25 225,105 150,105;90,195 45,140 255,140 210,195 90,195"></svg></div>
+<div class="poster"><svg class="fold" viewBox="0 0 300 220" aria-label="Heart" role="img" data-width="24" data-points="150,195 55,100 75,45 120,40 150,75 180,40 225,45 245,100 150,195"></svg></div></div></section>
 <section class="gap"><h2>Colours</h2><ul class="swatches" id="sw"></ul></section>
 <section class="two">
   <div class="gap"><h2>Controls</h2>
@@ -46,9 +55,13 @@
   <tr><td>Third item</td><td class="extra muted">A-097</td><td class="wide"><span class="track" style="--v:52;--max:200"><i style="--at:12"></i><i class="date" style="--at:61"></i></span></td><td class="num">52</td><td class="due">18 Jan</td></tr>
   <tr><td>Paused item</td><td class="extra muted">A-101</td><td class="wide"><span class="track paused" style="--v:83;--max:200"></span></td><td class="num">83</td><td class="muted">On hold</td></tr>
   </tbody></table></section>
+<section class="gap"><h2>Optional: when there is something to measure</h2><div class="band" style="border-radius:4px">
+  <div class="measure"><div class="figure"><b>1,284</b><span>units, in 14 lots</span><span class="muted" id="range" aria-live="polite">Click a branch to filter</span></div>
+  <div class="rule" data-max="200" data-unit="u" data-values='[{"at":4,"size":80},{"at":11,"size":140},{"at":17,"size":60},{"at":26,"size":120},{"at":33,"size":90},{"at":48,"size":150},{"at":55,"size":44},{"at":71,"size":110},{"at":78,"size":70},{"at":94,"size":130},{"at":109,"size":60,"off":true},{"at":133,"size":100},{"at":152,"size":50},{"at":187,"size":80}]'></div></div>
+</div></section>
 </main>
 <script>
-const names={band:'Header band',wall:'Background','wall-2':'Selection',sheet:'Reading surface',ink:'Text, chosen controls',muted:'Secondary text',rule:'Measured quantity',tens:'Tens on the rule',due:'Date ahead',broken:'Broken promise'};
+const names={band:'Header band',wall:'Background','wall-2':'Selection',sheet:'Reading surface',ink:'Text, chosen controls',muted:'Secondary text',rule:'Signature',tens:'Numbers on yellow',due:'Good to know, dates',broken:'Errors, bad news'};
 sw.innerHTML=Object.entries(names).map(([k,v])=>`<li><i style="background:var(--${k})"></i><b>--${k}</b><br>${v}</li>`).join('');
 document.addEventListener('rule',e=>range.textContent=e.detail?`From ${e.detail.from} to ${e.detail.to===Infinity?'the end':e.detail.to}`:'Click a branch to filter');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pick] button,#theme button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));if('t' in b.dataset){b.dataset.t?document.documentElement.dataset.theme=b.dataset.t:delete document.documentElement.dataset.theme}});

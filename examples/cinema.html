@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lantern, a neighbourhood cinema</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../pliant.css">
+<script src="../fold.js" defer></script>
+<style>
+main{display:grid;gap:46px;padding-top:30px!important;padding-bottom:50px!important}
+.gap{display:grid;gap:16px;align-content:start}
+.films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:26px 22px}
+.film{display:grid;gap:8px;grid-template-rows:auto auto 1fr auto}
+.join{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;align-items:start}
+@media(max-width:760px){.join{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="bar"><a class="name" href="#">The Lantern</a><nav class="nav end"><a href="#week">This week</a><a href="#house">The house</a><a href="#join">Join</a></nav></div>
+  <div class="hero"><div><h1 class="display">Lights down at eight</h1><p class="lead">One screen, ninety seats, and a projectionist who still says hello.</p><div class="row"><a class="btn" href="#week">See what is on</a><a class="btn line" href="#join">Become a friend</a></div></div>
+  <svg class="fold" viewBox="0 0 520 400" data-width="34" role="img" aria-label="A film projector and its beam, folded out of a yellow rule" data-points="60,330 60,170 230,170 230,330 60,330;230,215 490,90;230,285 490,390;95,120 50,75 95,30 140,75 95,120;205,120 160,75 205,30 250,75 205,120"></svg></div>
+</div></header>
+<main class="wrap">
+<section class="gap" id="week"><h2 class="display small">This week</h2><div class="hinge" id="days" role="group" aria-label="Day"></div><div class="films" id="films" aria-live="polite"></div></section>
+<section class="gap" id="house"><h2>The house</h2><div class="panels"><article><h3>No adverts</h3><p class="muted">The film starts at the time on the ticket. Come early for the good seats.</p></article><article><h3>Soup at the bar</h3><p class="muted">Served until the lights go down, and again for those who want to argue about the ending.</p></article><article><h3>Everyone gets in</h3><p class="muted">Step-free from the street, captions every Tuesday, and babies welcome on Sunday morning.</p></article></div></section>
+<section class="sheet" id="join"><div class="body"><div class="join"><div class="gap"><h2>Become a friend</h2><p class="lead">Two free tickets, a seat at the spring vote, and your name on the back of a chair.</p><ul class="lines"><li><b>Friend</b><b>£30</b><span class="muted">One year, one person</span></li><li><b>Household</b><b>£50</b><span class="muted">One year, everyone at home</span></li></ul></div>
+<form class="gap" id="form"><label class="field">Your name<input id="who" required autocomplete="off"></label><label class="field">Membership<select><option>Friend</option><option>Household</option></select></label><label class="check"><input type="checkbox"> Send me the programme each month</label><div class="row"><button class="btn">Join</button><span class="muted small">Example page: nothing is sent.</span></div><div id="ok" role="status"></div></form></div></div></section>
+</main>
+<footer class="band"><div class="wrap foot"><b>The Lantern</b><span class="muted">Imaginary cinema, made with Pliant</span></div></footer>
+<script>
+const $=i=>document.getElementById(i),F={
+boat:['The Paper Boat','A postman builds a boat out of undelivered letters.','1 h 42',22,'150,130 150,25 225,105 150,105;90,195 45,140 255,140 210,195 90,195'],
+star:['North of Nowhere','Two sisters drive until the map runs out.','1 h 56',20,'150,20 206,192 60,86 240,86 94,192 150,20'],
+house:['A House by Heart','He rebuilds his childhood home from memory, and gets it wrong.','2 h 04',24,'70,195 70,105 150,35 230,105 230,195 70,195'],
+bird:['Crane Season','A lighthouse keeper, a lost bird, one winter.','1 h 28',18,'25,70 85,45 120,110 200,25 205,120 275,105 185,175 120,110;150,145 140,205'],
+heart:['Nearly, Again','They keep meeting on the wrong day.','1 h 37',22,'150,195 55,100 75,45 120,40 150,75 180,40 225,45 245,100 150,195']};
+const D=[['Mon',4,['house','star']],['Tue',5,['boat','bird','heart']],['Wed',6,['star','heart']],['Thu',7,['bird','house']],['Fri',8,['boat','heart','star']],['Sat',9,['house','boat','bird']],['Sun',10,['bird','star','heart']]],T=['15:00','18:00','20:00'];
+let day=4;const kept=new Set;
+function draw(){
+  $('days').innerHTML=D.map((d,i)=>`<button aria-pressed="${i===day}" data-d="${i}">${d[0]}<small>${d[1]} May</small></button>`).join('');
+  $('films').innerHTML=D[day][2].map((k,i,a)=>{const f=F[k],id=day+k,t=T[i+3-a.length];return `<article class="film"><div class="poster"><svg class="fold" viewBox="0 0 300 220" data-width="${f[3]}" data-points="${f[4]}" aria-hidden="true"></svg></div><h3 style="font-size:22px">${f[0]}</h3><p class="muted">${f[1]}</p><div class="row" style="justify-content:space-between"><span><b>${t}</b> <span class="muted">${f[2]}</span></span><button class="btn ${kept.has(id)?'':'line'}" data-k="${id}" aria-pressed="${kept.has(id)}">${kept.has(id)?'Seat kept':'Keep a seat'}</button></div></article>`}).join('');
+  window.fold&&fold($('films'));
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d){day=+b.dataset.d;draw();$('days').children[day].focus()}else if(b.dataset.k){const k=b.dataset.k;kept.has(k)?kept.delete(k):kept.add(k);draw();document.querySelector(`[data-k="${k}"]`).focus()}});
+$('form').onsubmit=e=>{e.preventDefault();const t=document.createElement('div');t.className='toast';t.textContent=`Welcome, ${$('who').value}. (Example, nothing sent.)`;$('ok').replaceChildren(t)};
+draw();
+</script>
+</body></html>
