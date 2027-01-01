@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pliant</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="pliant.css">
+<script src="rule.js" defer></script>
+<style>
+.page{max-width:1320px;margin:auto;padding:24px 20px 40px;display:grid;gap:34px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.gap{display:grid;gap:14px;align-content:start;min-width:0}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.swatches li{font-size:15px;line-height:1.3}
+.swatches i{display:block;height:54px;border:1px solid var(--edge);margin-bottom:5px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.page{padding:20px 14px 30px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="bar"><a class="name" href="#">Pliant</a><span class="muted">A folding-rule style for dense tools</span>
+  <div class="seg end" id="theme"><button aria-pressed="true" data-t="">Auto</button><button aria-pressed="false" data-t="light">Light</button><button aria-pressed="false" data-t="dark">Dark</button></div></div>
+  <div class="measure"><div class="figure"><b>1,284</b><span>units, in 14 lots</span><span class="muted" id="range" aria-live="polite">Click a branch to filter</span></div>
+  <div class="rule" data-max="200" data-unit="u" data-values='[{"at":4,"size":80},{"at":11,"size":140},{"at":17,"size":60},{"at":26,"size":120},{"at":33,"size":90},{"at":48,"size":150},{"at":55,"size":44},{"at":71,"size":110},{"at":78,"size":70},{"at":94,"size":130},{"at":109,"size":60,"off":true},{"at":133,"size":100},{"at":152,"size":50},{"at":187,"size":80}]'></div></div>
+</header>
+<main class="page">
+<section class="gap"><h2>Colours</h2><ul class="swatches" id="sw"></ul></section>
+<section class="two">
+  <div class="gap"><h2>Controls</h2>
+    <div class="row"><button class="btn">Mark as done</button><button class="btn line">Copy</button><a class="link" href="#">A link</a></div>
+    <div class="tabs" data-pick><button aria-pressed="true">Open <small>32</small></button><button aria-pressed="false">Late <small>24</small></button><button aria-pressed="false">Closed <small>3</small></button></div>
+    <div><div class="seg" data-pick><button aria-pressed="true">By item</button><button aria-pressed="false">By group</button></div></div>
+    <label class="field">Name<input placeholder="Type here"></label>
+    <label class="check"><input type="checkbox" checked> Keep me posted</label>
+    <div><div class="toast">Marked as done <button class="link">Undo</button></div></div>
+  </div>
+  <div class="gap"><h2>Queue</h2>
+    <p class="muted">What to do today, in order, and why.</p>
+    <div class="queue"><button><b>First item</b><b>420</b><span class="broken">Promised for 8 Jan</span><span>142 d</span></button><button aria-current="true"><b>Selected item</b><b>310</b><span>Checked 21 days ago</span><span>87 d</span></button><button><b>Third item</b><b>95</b><span class="due">Due on 18 Jan</span><span>34 d</span></button></div>
+  </div>
+</section>
+<section class="gap"><div class="row" style="justify-content:space-between"><h2>Table</h2><div class="legend"><span><i class="len"></i>measured</span><span><i></i>action taken</span><span><i class="date"></i>date ahead</span></div></div>
+  <table class="table cards"><thead><tr><th>Item</th><th class="extra">Number</th><th class="extra"><span class="scale" style="--max:200"><span style="--at:0">0</span><span style="--at:40">40</span><span style="--at:80">80</span><span style="--at:120">120</span><span style="--at:160">160</span><span style="--at:200">200</span></span></th><th class="num" aria-sort="descending"><button>Days</button></th><th>Next</th></tr></thead><tbody>
+  <tr><td>First item</td><td class="extra muted">A-088</td><td class="wide"><span class="track" style="--v:187;--max:200"><i style="--at:28"></i><i style="--at:73"></i><i style="--at:120"></i></span></td><td class="num">187</td><td class="now">Act today</td></tr>
+  <tr aria-selected="true"><td>Selected item</td><td class="extra muted">A-093</td><td class="wide"><span class="track" style="--v:142;--max:200"><i style="--at:24"></i><i class="date" style="--at:136"></i></span></td><td class="num">142</td><td class="broken">Promise broken</td></tr>
+  <tr><td>Third item</td><td class="extra muted">A-097</td><td class="wide"><span class="track" style="--v:52;--max:200"><i style="--at:12"></i><i class="date" style="--at:61"></i></span></td><td class="num">52</td><td class="due">18 Jan</td></tr>
+  <tr><td>Paused item</td><td class="extra muted">A-101</td><td class="wide"><span class="track paused" style="--v:83;--max:200"></span></td><td class="num">83</td><td class="muted">On hold</td></tr>
+  </tbody></table></section>
+</main>
+<script>
+const names={band:'Header band',wall:'Background','wall-2':'Selection',sheet:'Reading surface',ink:'Text, chosen controls',muted:'Secondary text',rule:'Measured quantity',tens:'Tens on the rule',due:'Date ahead',broken:'Broken promise'};
+sw.innerHTML=Object.entries(names).map(([k,v])=>`<li><i style="background:var(--${k})"></i><b>--${k}</b><br>${v}</li>`).join('');
+document.addEventListener('rule',e=>range.textContent=e.detail?`From ${e.detail.from} to ${e.detail.to===Infinity?'the end':e.detail.to}`:'Click a branch to filter');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pick] button,#theme button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));if('t' in b.dataset){b.dataset.t?document.documentElement.dataset.theme=b.dataset.t:delete document.documentElement.dataset.theme}});
+</script>
+</body></html>
