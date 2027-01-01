@@ -93,6 +93,6 @@ Add `paused` for something on hold. Always write the number in the next column: 
 
 ## Licence
 
-[MIT No Attribution](LICENSE) (MIT-0): use, modify and sell anything, no credit required.
+[MIT](LICENSE): use, modify and sell anything, as long as the copyright notice and the licence stay with the files you copy. Keep `LICENSE` next to them.
 
 The Sofia Sans font is not included. It comes from Google Fonts and keeps its own licence.
